@@ -28,13 +28,13 @@ Live bounding boxes are assigned to lane regions (North, South, East, West), mat
 
 ## 🚀 Usage
 
-### 0. Dataset & Weights
+### Dataset & Pre-trained Weights
 
-The custom dataset used to train this model (featuring heavy occlusion and diverse vehicle classes specific to Indian traffic) is publicly available. 
+The custom dataset and pre-trained model weights used for this project are publicly available. Please download the weights and place them inside the `models/` directory before running the deployment pipeline.
+
 *   **Dataset:** [Download from Google Drive](https://drive.google.com/file/d/14agFUtavCnNSWXXxJ13kIy3gMMHv5hMI/view?usp=drive_link)
-
-*Note: Pre-trained `.pt` and `.pth` model weights are hosted externally or locally managed. Please place them in the `models/` directory before running.*
-
+*   **YOLOv11m Student Weights (`best.pt`):** [Download from Google Drive](https://drive.google.com/file/d/1aG0ZoSBTacy1j1o8SQj9orS6XnQpm1VS/view?usp=sharing)
+*   **DQN Agent Weights (`dqn_traffic_model.pth`):** [Download from Google Drive](https://drive.google.com/file/d/1wbC4qWAUjKsg56m6SXlZX0g_7oDnnnoH/view?usp=sharing)
 ### 1. Installation
 
 Clone this repository and install the dependencies:
