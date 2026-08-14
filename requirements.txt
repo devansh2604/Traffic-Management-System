@@ -1,9 +1,6 @@
-# Requirements for the LAPTOP (training / SUMO machine).
-# NOTE: On the Jetson Nano DO NOT pip install torch from here —
-# use jetson/install.sh which installs NVIDIA's Jetson wheel.
-numpy
-opencv-python
-torch
-ultralytics
-# SUMO's TraCI comes with SUMO itself (set SUMO_HOME), not from pip.
-# Optional: pip install eclipse-sumo traci sumolib
+ultralytics>=8.0.0
+sahi>=0.11.14
+torch>=2.0.0
+opencv-python>=4.7.0.72
+traci>=1.18.0
+sumolib>=1.18.0

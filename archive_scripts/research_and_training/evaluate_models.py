@@ -89,16 +89,20 @@ class TrafficEvaluator:
                 # ==========================================
                 elif mode == "dqn":
                     dqn_state = []
-                    for q in queues:
-                        dqn_state.append(float(q) / 100.0)
-                        
-                    spillback = 0
-                    for edge in ["n_out", "s_out", "e_out", "w_out"]:
+                    for edge in self.incoming_edges:
                         try:
-                            spillback += traci.edge.getLastStepHaltingNumber(edge)
+                            veh_count = traci.edge.getLastStepVehicleNumber(edge)
+                            halting_count = traci.edge.getLastStepHaltingNumber(edge)
+                            lane_count = traci.edge.getLaneNumber(edge)
+                            edge_len = traci.lane.getLength(f"{edge}_0")
+                            max_capacity = (edge_len / 7.5) * lane_count
+                            
+                            density = min(1.0, veh_count / max_capacity) if max_capacity > 0 else 0.0
+                            queue_ratio = (halting_count / veh_count) if veh_count > 0 else 0.0
+                            dqn_state.extend([density, queue_ratio])
                         except:
-                            pass
-                    dqn_state.append(float(spillback) / 100.0)
+                            dqn_state.extend([0.0, 0.0])
+                    
                     dqn_state.append(float(time_in_phase) / 60.0)
                     
                     state_tensor = torch.FloatTensor(dqn_state).unsqueeze(0).to(self.device)

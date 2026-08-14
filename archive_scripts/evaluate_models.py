@@ -222,16 +222,36 @@ def main():
     print("#"*50 + "\n")
     
     # Run Baseline
-    metrics_old = evaluate_model(model_old, env_seed=42)
+    metrics_old = None
+    if os.path.exists(model_old):
+        metrics_old = evaluate_model(model_old, env_seed=42)
+    else:
+        print(f"\n[INFO] Skipping old model, file not found: {model_old}")
     
     # Run New Model
-    metrics_new = evaluate_model(model_new, env_seed=42)
+    metrics_new = None
+    if os.path.exists(model_new):
+        metrics_new = evaluate_model(model_new, env_seed=42)
+    else:
+        print(f"\n[INFO] Skipping new model, file not found: {model_new}")
     
     # Output Automated Comparative Analytics
     if metrics_old and metrics_new:
         print_comparison(metrics_old, metrics_new)
+    elif metrics_old or metrics_new:
+        single_metrics = metrics_old if metrics_old else metrics_new
+        name = model_old if metrics_old else model_new
+        print(f"\nSingle Model Evaluation Results ({name}):")
+        print("=" * 50)
+        print(f"{'Metric':<25} | {'Value':<15}")
+        print("=" * 50)
+        print(f"{'Average Wait Time (s)':<25} | {single_metrics['avg_wait_time']:<15.2f}")
+        print(f"{'Total Throughput (vehs)':<25} | {single_metrics['throughput']:<15}")
+        print(f"{'Max Queue Length':<25} | {single_metrics['max_queue']:<15}")
+        print(f"{'Cumulative Reward':<25} | {single_metrics['reward']:<15.2f}")
+        print("=" * 50)
     else:
-        print("Evaluation failed. One or both models returned no metrics.")
+        print("\n[ERROR] Evaluation failed. Neither model returned metrics.")
 
 if __name__ == "__main__":
     main()

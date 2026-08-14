@@ -23,15 +23,14 @@ Platform : NVIDIA Jetson Nano
 import torch.nn as nn
 import torch.nn.functional as F
 
-import config
 
 
 class DQN(nn.Module):
 
     def __init__(self,
-                 input_size=config.STATE_SIZE,
+                 input_size=9,
                  hidden_size=64,
-                 output_size=config.ACTION_SIZE):
+                 output_size=2):
 
         super(DQN, self).__init__()
 

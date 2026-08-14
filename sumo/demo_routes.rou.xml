@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <!-- ============================================== -->
+    <!-- DEMO CONFIGURATION                             -->
+    <!-- No background flows included. Only definitions -->
+    <!-- ============================================== -->
+    <vTypeDistribution id="2_wheeler">
+        <vType id="2w_aggr" probability="0.4" vClass="motorcycle" length="2.0" width="0.8" accel="3.0" decel="4.5" sigma="0.9" tau="1.0" minGap="0.5" minGapLat="0.3" speedFactor="1.2" lcModel="SL2015" lcPushy="1.0" lcAssertive="1.0" latAlignment="arbitrary" color="255,50,50"/>
+        <vType id="2w_std"  probability="0.4" vClass="motorcycle" length="2.0" width="0.8" accel="2.5" decel="4.5" sigma="0.7" tau="1.0" minGap="1.0" minGapLat="0.3" speedFactor="1.0" lcModel="SL2015" latAlignment="compact" color="255,100,100"/>
+        <vType id="2w_caut" probability="0.2" vClass="motorcycle" length="2.0" width="0.8" accel="2.0" decel="4.5" sigma="0.5" tau="1.5" minGap="2.5" minGapLat="0.2" speedFactor="0.8" lcModel="SL2015" lcPushy="0.0" latAlignment="center" color="255,150,150"/>
+    </vTypeDistribution>
+
+    <vTypeDistribution id="3_wheeler">
+        <vType id="3w_aggr" probability="0.4" vClass="passenger" length="2.8" width="1.4" accel="2.0" decel="3.5" sigma="0.9" tau="1.0" minGap="0.5" minGapLat="0.2" speedFactor="1.2" maxSpeed="15.0" lcModel="SL2015" lcPushy="1.0" lcAssertive="1.0" latAlignment="arbitrary" color="50,255,50"/>
+        <vType id="3w_std"  probability="0.4" vClass="passenger" length="2.8" width="1.4" accel="1.5" decel="3.0" sigma="0.7" tau="1.0" minGap="1.0" minGapLat="0.2" speedFactor="1.0" maxSpeed="15.0" lcModel="SL2015" latAlignment="compact" color="100,255,100"/>
+        <vType id="3w_caut" probability="0.2" vClass="passenger" length="2.8" width="1.4" accel="1.0" decel="2.5" sigma="0.5" tau="1.5" minGap="2.5" minGapLat="0.3" speedFactor="0.8" maxSpeed="15.0" lcModel="SL2015" lcPushy="0.0" latAlignment="center" color="150,255,150"/>
+    </vTypeDistribution>
+
+    <vTypeDistribution id="4_wheeler">
+        <vType id="4w_aggr" probability="0.4" vClass="passenger" length="4.5" width="1.8" accel="2.5" decel="4.5" sigma="0.9" tau="1.0" minGap="0.5" minGapLat="0.3" speedFactor="1.2" lcModel="SL2015" lcPushy="1.0" lcAssertive="1.0" latAlignment="arbitrary" color="50,50,255"/>
+        <vType id="4w_std"  probability="0.4" vClass="passenger" length="4.5" width="1.8" accel="2.0" decel="4.0" sigma="0.7" tau="1.0" minGap="1.0" minGapLat="0.4" speedFactor="1.0" lcModel="SL2015" latAlignment="compact" color="100,100,255"/>
+        <vType id="4w_caut" probability="0.2" vClass="passenger" length="4.5" width="1.8" accel="1.5" decel="3.5" sigma="0.5" tau="1.5" minGap="2.5" minGapLat="0.5" speedFactor="0.8" lcModel="SL2015" lcPushy="0.0" latAlignment="center" color="150,150,255"/>
+    </vTypeDistribution>
+
+    <vTypeDistribution id="heavy_vehicle">
+        <vType id="hv_aggr" probability="0.4" vClass="bus" length="10.0" width="2.5" accel="1.2" decel="3.0" sigma="0.9" tau="1.0" minGap="1.0" minGapLat="0.5" speedFactor="1.1" maxSpeed="15.0" lcModel="SL2015" lcPushy="0.5" lcAssertive="0.5" latAlignment="compact" color="255,255,50"/>
+        <vType id="hv_std"  probability="0.4" vClass="bus" length="10.0" width="2.5" accel="1.0" decel="2.5" sigma="0.7" tau="1.5" minGap="2.0" minGapLat="0.5" speedFactor="1.0" maxSpeed="15.0" lcModel="SL2015" latAlignment="center" color="255,255,100"/>
+        <vType id="hv_caut" probability="0.2" vClass="bus" length="10.0" width="2.5" accel="0.8" decel="2.0" sigma="0.5" tau="2.0" minGap="4.0" minGapLat="0.8" speedFactor="0.8" maxSpeed="15.0" lcModel="SL2015" lcPushy="0.0" latAlignment="center" color="255,255,150"/>
+    </vTypeDistribution>
+</routes>

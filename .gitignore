@@ -1,27 +1,24 @@
-# Datasets and Archives
-master_dataset/
-original/
+# Python & Virtual Env
+__pycache__/
+*.py[cod]
+.venv/
+env/
+
+# Datasets & Local Media (DO NOT TRACK)
+data/
+master_dataset*/
 *.zip
+videos/*.mp4
+videos/*.avi
+*.mp4
+*.avi
 
-# Ignore specific large dataset directories
-data/master_dataset/
-data/master_dataset_640/
-
-# Weights
-*.pt
-*.pth
-*.engine
-*.onnx
-
-# Outputs and Logs
-outputs/
-runs/
+# Logs & Screenshots
+outputs/screenshots/
+*.json
 *.log
 
-# Cache
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-
-# OS
-.DS_Store
+# Heavy Model Weights (Tracked externally or in README)
+models/*.pt
+models/*.pth
+!models/PUT_MODELS_HERE.txt
